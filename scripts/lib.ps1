@@ -36,3 +36,17 @@ function Get-WingetIds {
     $j = Get-Content (Join-Path $script:Root 'manifests\winget-core.json') -Raw | ConvertFrom-Json
     $j.Sources.Packages.PackageIdentifier
 }
+
+# Ajoute un dossier au PATH utilisateur SANS casser le type REG_EXPAND_SZ (preserve %VAR%).
+function Add-UserPath([string]$dir) {
+    $k = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+    try {
+        $raw = [string]$k.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        if (($raw -split ';') -contains $dir) { return $false }
+        $new = (($raw.TrimEnd(';')) + ';' + $dir).TrimStart(';')
+        $k.SetValue('Path', $new, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+    } finally { $k.Close() }
+    # diffuse le changement (WM_SETTINGCHANGE) aux nouveaux processus
+    [Environment]::SetEnvironmentVariable('DF_TMP_BROADCAST', '1', 'User'); [Environment]::SetEnvironmentVariable('DF_TMP_BROADCAST', $null, 'User')
+    return $true
+}

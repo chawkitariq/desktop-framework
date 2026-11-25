@@ -26,6 +26,12 @@ Apres une installation winget, le PATH de la session n'est pas toujours a jour :
 - Lire le rapport (`sandbox\out\...`) et le resumer a l'utilisateur avant toute execution sur l'hote ; c'est lui qui decide.
 - Si Windows Sandbox est absent : activer via `.\bootstrap.ps1 -Phase sandbox` (admin + reboot, a faire par l'utilisateur).
 
+## CLI cloud (Cloudflare `cf`, OVHcloud `ovhcloud`)
+- Installation : `cf` via `manifests/pnpm-global.txt` (phase `node`), `ovhcloud` via `scripts/ovhcloud.ps1` (phase `cloud`, checksum verifie). Details, usage et depannage : `docs/cloud-cli.md`.
+- Les connexions (`cf auth login`, `ovhcloud login`) sont faites par l'utilisateur. Ne jamais lire ni afficher `~/.ovh.conf` ou le jeton Cloudflare, ni les mettre dans le depot.
+- Ne pas modifier le PATH avec `SetEnvironmentVariable` : utiliser `Add-UserPath` (lib.ps1).
+- Lecture seule par defaut (`list`, `get`, `whoami`) ; toute commande qui cree, modifie ou supprime une ressource (DNS, domaine, serveur) exige l'accord explicite de l'utilisateur.
+
 ## Regles
 - winget est le seul gestionnaire Windows. Pas de Scoop, Chocolatey ni nvm-windows. Node = fnm.
 - Ne jamais ecrire de secret dans ce depot (cles SSH, tokens, `.credentials.json`, email git). Les connexions (`gh auth login`, `vercel login`, `claude`) sont faites par l'utilisateur.

@@ -9,3 +9,8 @@
 - Claude Code installe via l'installateur officiel (`claude.ai/install.ps1`) ; la CLI Vercel via `pnpm add -g`.
 - **Windows Sandbox** ajoute au perimetre (2026-11-25) : tout programme non fiable, test vulnerable ou action irreversible est d'abord essaye dans un sandbox durci (reseau coupe, entree en lecture seule, rapport des changements). Phase `sandbox` du bootstrap = activation de la fonctionnalite (admin + reboot).
 - Aucun secret dans le depot ; l'email git et les connexions sont des etapes manuelles.
+
+## 2026-11-25 : CLI Cloudflare et OVHcloud
+- **Cloudflare `cf`** (paquet npm officiel, mainteneur Cloudflare) via `pnpm-global.txt`. Version 1.0 en release candidate. Les scripts de build de `workerd` ne sont pas approuves (inutile pour `cf`).
+- **OVHcloud `ovhcloud`** : pas de paquet winget, donc binaire GitHub officiel `ovh/ovhcloud-cli` epingle (v0.17.2), checksum SHA256 verifie (`scripts/ovhcloud.ps1`, phase `cloud`). Les versions v0.11 a v0.15 ont ete retirees par OVH : ne pas redescendre sous v0.16.
+- Lecon : modifier le PATH utilisateur avec `[Environment]::SetEnvironmentVariable` convertit la cle en REG_SZ et casse `%PNPM_HOME%\bin`. Utiliser `Add-UserPath` (lib.ps1), qui preserve REG_EXPAND_SZ.

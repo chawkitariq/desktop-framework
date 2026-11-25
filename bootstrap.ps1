@@ -7,7 +7,7 @@
 param(
     [switch]$DryRun,
     [switch]$SkipWsl,
-    [ValidateSet('all','prereq','apps','node','vscode','claude','config','wsl','sandbox','verify')]
+    [ValidateSet('all','prereq','apps','node','vscode','claude','config','wsl','sandbox','cloud','verify')]
     [string]$Phase = 'all'
 )
 $ErrorActionPreference = 'Stop'
@@ -145,6 +145,11 @@ if (Run 'sandbox') {
     else {
         Write-Warn2 'Droits admin requis. En PowerShell ADMIN : Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All  (puis redemarrer)'
     }
+}
+
+# ---------------------------------------------------------------- 7c. CLI cloud (OVHcloud ; Cloudflare `cf` est installe par la phase node via pnpm-global.txt)
+if (Run 'cloud') {
+    & "$root\scripts\ovhcloud.ps1" -DryRun:$DryRun
 }
 
 # ---------------------------------------------------------------- 8. Verification

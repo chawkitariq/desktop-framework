@@ -22,4 +22,5 @@ Un agent (Claude Code) doit lire `CLAUDE.md` en premier.
 | `config/` | modeles git, VS Code, wsl.conf |
 | `scripts/` | creation de la distro `house`, provisionnement Linux (Docker Engine) |
 | `scripts/sandbox.ps1` + `sandbox/guest/` | Windows Sandbox durci pour tester un programme non fiable avant l'hote |
-| `docs/` | etapes manuelles, sandbox, journal des decisions |
+| `scripts/ovhcloud.ps1` | installe la CLI OVHcloud (binaire GitHub, checksum verifie) |
+| `docs/` | etapes manuelles, sandbox, CLI cloud (Cloudflare/OVH), journal des decisions |

@@ -15,3 +15,4 @@ A faire par l'utilisateur, apres `bootstrap.ps1` :
 5. **Windows** : activation, drivers AMD/chipset (Gigabyte B650), Logitech G HUB si besoin.
 6. **WSL** : l'utilisateur `house` a un sudo sans mot de passe (choix de confort, voir `decisions.md`). Les projets Linux vivent dans `~/` de la distro, pas dans `/mnt/c`, pour de bonnes performances Docker.
 7. **Hors perimetre actuel** (installes a la main si besoin) : Unity/Hub, Blender, Krita, OBS, Steam, Discord, etc.
+8. **CLI cloud** : `cf auth login` (Cloudflare, ouvre le navigateur ; verifier avec `cf auth whoami`) et `ovhcloud login` (cree des identifiants API OVHcloud, ecrits dans `~/.ovh.conf` ; ne jamais versionner). Pour l'automatisation : `CLOUDFLARE_API_TOKEN` / `OVH_APPLICATION_KEY`, etc., hors depot.
