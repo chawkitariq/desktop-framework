@@ -7,7 +7,7 @@
 param(
     [switch]$DryRun,
     [switch]$SkipWsl,
-    [ValidateSet('all','prereq','apps','node','vscode','claude','config','wsl','verify')]
+    [ValidateSet('all','prereq','apps','node','vscode','claude','config','wsl','sandbox','verify')]
     [string]$Phase = 'all'
 )
 $ErrorActionPreference = 'Stop'
@@ -130,6 +130,21 @@ if (Get-Command fnm -ErrorAction SilentlyContinue) { fnm env --use-on-cd --shell
 if ((Run 'wsl') -and -not $SkipWsl) {
     Write-Step '7/8 WSL2 (distro house + Docker Engine)'
     & "$root\scripts\wsl-house.ps1" -DryRun:$DryRun
+}
+
+# ---------------------------------------------------------------- 7b. Windows Sandbox
+if (Run 'sandbox') {
+    Write-Step 'Windows Sandbox (test de programmes non fiables)'
+    if (Test-Path (Join-Path $env:windir 'System32\WindowsSandbox.exe')) { Write-Ok 'Windows Sandbox deja installe' }
+    elseif (Test-Admin) {
+        Invoke-Step 'Enable-WindowsOptionalFeature Containers-DisposableClientVM (redemarrage requis)' {
+            Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All -NoRestart | Out-Null
+        }
+        Write-Warn2 'Redemarre Windows pour finaliser Windows Sandbox.'
+    }
+    else {
+        Write-Warn2 'Droits admin requis. En PowerShell ADMIN : Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All  (puis redemarrer)'
+    }
 }
 
 # ---------------------------------------------------------------- 8. Verification

@@ -2,4 +2,5 @@ _winget_full.json
 *.log
 *.local
 secrets/
+sandbox/out/
 .env*

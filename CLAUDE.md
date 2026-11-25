@@ -19,6 +19,13 @@ Apres une installation winget, le PATH de la session n'est pas toujours a jour :
 - Pour ajouter un outil : l'ajouter dans le manifeste, jamais en dur dans un script. Puis `.\verify.ps1`.
 - `.\snapshot.ps1` met a jour les listes depuis la machine et signale les paquets hors manifeste.
 
+## Windows Sandbox (tester avant d'executer)
+- Tout programme non fiable, test de vulnerabilite ou action irreversible passe d'abord par `.\scripts\sandbox.ps1` (voir `docs/sandbox.md`), jamais directement sur l'hote.
+- Ne pas telecharger ni executer sur l'hote un binaire douteux : c'est l'utilisateur qui fournit le fichier, on le place dans un dossier dedie puis on le monte en lecture seule dans le sandbox.
+- Garder les durcissements par defaut (reseau coupe). N'utiliser `-AllowNetwork` qu'avec l'accord explicite de l'utilisateur, en lui disant le risque.
+- Lire le rapport (`sandbox\out\...`) et le resumer a l'utilisateur avant toute execution sur l'hote ; c'est lui qui decide.
+- Si Windows Sandbox est absent : activer via `.\bootstrap.ps1 -Phase sandbox` (admin + reboot, a faire par l'utilisateur).
+
 ## Regles
 - winget est le seul gestionnaire Windows. Pas de Scoop, Chocolatey ni nvm-windows. Node = fnm.
 - Ne jamais ecrire de secret dans ce depot (cles SSH, tokens, `.credentials.json`, email git). Les connexions (`gh auth login`, `vercel login`, `claude`) sont faites par l'utilisateur.

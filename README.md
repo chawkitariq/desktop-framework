@@ -21,4 +21,5 @@ Un agent (Claude Code) doit lire `CLAUDE.md` en premier.
 | `manifests/` | winget, extensions VS Code, paquets pnpm globaux, paquets WSL |
 | `config/` | modeles git, VS Code, wsl.conf |
 | `scripts/` | creation de la distro `house`, provisionnement Linux (Docker Engine) |
-| `docs/` | etapes manuelles, journal des decisions |
+| `scripts/sandbox.ps1` + `sandbox/guest/` | Windows Sandbox durci pour tester un programme non fiable avant l'hote |
+| `docs/` | etapes manuelles, sandbox, journal des decisions |

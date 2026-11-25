@@ -26,6 +26,9 @@ Write-Step 'Paquets winget du manifeste'
 $installed = (winget list --disable-interactivity 2>$null | Out-String)
 foreach ($id in (Get-WingetIds)) { Check $id ($installed -match [regex]::Escape($id)) }
 
+Write-Step 'Windows Sandbox'
+Check 'Windows Sandbox' (Test-Path (Join-Path $env:windir 'System32\WindowsSandbox.exe')) '(activer : bootstrap.ps1 -Phase sandbox, admin + reboot)'
+
 Write-Step 'Extensions VS Code'
 if (Test-Cmd 'code') {
     $have = @(code --list-extensions 2>$null | ForEach-Object { $_.ToLower() })
