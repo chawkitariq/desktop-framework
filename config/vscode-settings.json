@@ -1,0 +1,10 @@
+{
+    "workbench.startupEditor": "none",
+    "workbench.iconTheme": "material-icon-theme",
+    "editor.fontFamily": "'Cascadia Code', Consolas, 'Courier New', monospace",
+    "editor.lineHeight": 30,
+    "editor.fontLigatures": true,
+    "claudeCode.hideOnboarding": true,
+    "editor.accessibilitySupport": "off",
+    "security.promptForRemoteFileProtocolHandling": false
+}

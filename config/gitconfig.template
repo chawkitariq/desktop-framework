@@ -1,0 +1,15 @@
+[user]
+	name = chawkitariq
+	# email : renseigne-le a la main (git config --global user.email ...), jamais commit ici
+[init]
+	defaultBranch = main
+[core]
+	editor = code --wait
+	autocrlf = true
+[pull]
+	rebase = false
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

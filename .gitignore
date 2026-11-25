@@ -1,0 +1,5 @@
+_winget_full.json
+*.log
+*.local
+secrets/
+.env*
