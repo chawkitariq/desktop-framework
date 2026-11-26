@@ -29,6 +29,9 @@ foreach ($id in (Get-WingetIds)) { Check $id ($installed -match [regex]::Escape(
 Write-Step 'Windows Sandbox'
 Check 'Windows Sandbox' (Test-Path (Join-Path $env:windir 'System32\WindowsSandbox.exe')) '(activer : bootstrap.ps1 -Phase sandbox, admin + reboot)'
 
+Write-Step 'MCP Claude Code'
+if (Test-Cmd 'claude') { Check 'MCP chrome-devtools' ((claude mcp list 2>$null | Out-String) -match 'chrome-devtools') }
+
 Write-Step 'Extensions VS Code'
 if (Test-Cmd 'code') {
     $have = @(code --list-extensions 2>$null | ForEach-Object { $_.ToLower() })

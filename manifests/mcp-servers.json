@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "chrome-devtools",
+      "scope": "user",
+      "command": ["cmd", "/c", "npx", "-y", "chrome-devtools-mcp@1.14.0", "--no-usage-statistics", "--no-performance-crux"]
+    }
+  ]
+}

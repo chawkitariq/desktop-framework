@@ -92,6 +92,7 @@ if (Run 'claude') {
         }
     }
     Write-Warn2 'Config perso (CLAUDE.md global, skills, plugins) : voir docs\manual-steps.md'
+    & "$root\scripts\claude-mcp.ps1" -DryRun:$DryRun
 }
 
 # ---------------------------------------------------------------- 6. Config git + profil

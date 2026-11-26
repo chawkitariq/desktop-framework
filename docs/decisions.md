@@ -14,3 +14,8 @@
 - **Cloudflare `cf`** (paquet npm officiel, mainteneur Cloudflare) via `pnpm-global.txt`. Version 1.0 en release candidate. Les scripts de build de `workerd` ne sont pas approuves (inutile pour `cf`).
 - **OVHcloud `ovhcloud`** : pas de paquet winget, donc binaire GitHub officiel `ovh/ovhcloud-cli` epingle (v0.17.2), checksum SHA256 verifie (`scripts/ovhcloud.ps1`, phase `cloud`). Les versions v0.11 a v0.15 ont ete retirees par OVH : ne pas redescendre sous v0.16.
 - Lecon : modifier le PATH utilisateur avec `[Environment]::SetEnvironmentVariable` convertit la cle en REG_SZ et casse `%PNPM_HOME%\bin`. Utiliser `Add-UserPath` (lib.ps1), qui preserve REG_EXPAND_SZ.
+
+## 2026-11-26 : MCP Chrome DevTools
+- Serveur MCP `chrome-devtools` (paquet npm Google `chrome-devtools-mcp`, epingle 1.14.0) declare au niveau utilisateur ; **Google Chrome** ajoute au manifeste winget (prerequis ; Edge ne convient pas).
+- Telemetrie d'usage et envoi d'URLs a CrUX desactives. Profil Chrome dedie, distinct du profil personnel.
+- Les serveurs MCP sont desormais declaratifs : `manifests/mcp-servers.json` + `scripts/claude-mcp.ps1`.

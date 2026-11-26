@@ -9,6 +9,7 @@
         { "PackageIdentifier": "Git.Git" },
         { "PackageIdentifier": "GitHub.cli" },
         { "PackageIdentifier": "Microsoft.VisualStudioCode" },
+        { "PackageIdentifier": "Google.Chrome" },
         { "PackageIdentifier": "Microsoft.WSL" },
         { "PackageIdentifier": "Schniz.fnm" },
         { "PackageIdentifier": "astral-sh.uv" },
