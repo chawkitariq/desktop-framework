@@ -6,7 +6,7 @@ A faire par l'utilisateur, apres `bootstrap.ps1` :
    - `gh auth login` puis `gh auth setup-git`
    - `vercel login`
    - `claude` (premier lancement : connexion au compte)
-2. **Git** : `git config --global user.email <ton-email>` (volontairement absent du depot).
+2. **Git** : `git config --global user.name <ton-nom>` et `git config --global user.email <ton-email>` (volontairement absents du depot).
 3. **SSH** : restaurer ou regenerer `~/.ssh/id_ed25519` (`ssh-keygen -t ed25519`), puis `gh ssh-key add ~/.ssh/id_ed25519.pub`. Ne jamais versionner la cle privee. Depuis le gestionnaire de mots de passe de preference.
 4. **Config Claude perso** (hors depot, a restaurer a la main ou via une sauvegarde privee) :
    - `~/.claude/settings.json` (le `CLAUDE.md` global est versionne dans `config/claude/CLAUDE.md` et copie par la phase `claude` s'il est absent)

@@ -1,6 +1,5 @@
 [user]
-	name = chawkitariq
-	# email : renseigne-le a la main (git config --global user.email ...), jamais commit ici
+	# name et email : a renseigner a la main (git config --global user.name / user.email), jamais commit ici
 [init]
 	defaultBranch = main
 [core]

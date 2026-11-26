@@ -1,6 +1,6 @@
 # desktop-framework : contrat pour l'agent
 
-But : reconstruire l'environnement de dev de Tariq sur un PC Windows 11 neuf ou reformate, en une passe, puis prouver que tout est conforme.
+But : reconstruire l'environnement de dev de l'utilisateur sur un PC Windows 11 neuf ou reformate, en une passe, puis prouver que tout est conforme.
 Windows sert au quotidien. WSL2 (distro `house`, Ubuntu 24.04) sert a tout ce qui a besoin de Linux, dont Docker (Docker Engine dans WSL, pas Docker Desktop).
 
 ## Ordre d'execution

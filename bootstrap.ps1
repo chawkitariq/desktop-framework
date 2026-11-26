@@ -107,12 +107,12 @@ if (Run 'claude') {
 if (Run 'config') {
     Write-Step '6/8 Configuration (git, profil PowerShell 7)'
     if (Test-Cmd 'git') {
-        Invoke-Step 'git config global (user.name, defaultBranch, editor, autocrlf)' {
-            git config --global user.name 'chawkitariq'
+        Invoke-Step 'git config global (defaultBranch, editor, autocrlf)' {
             git config --global init.defaultBranch main
             git config --global core.editor 'code --wait'
             git config --global core.autocrlf true
         }
+        if (-not (git config --global user.name)) { Write-Warn2 'user.name non defini : git config --global user.name <ton-nom>' }
         if (-not (git config --global user.email)) { Write-Warn2 'user.email non defini : git config --global user.email <ton-email>' }
         if (Test-Cmd 'gh') {
             gh auth status 2>$null | Out-Null
