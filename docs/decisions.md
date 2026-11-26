@@ -19,3 +19,7 @@
 - Serveur MCP `chrome-devtools` (paquet npm Google `chrome-devtools-mcp`, epingle 1.14.0) declare au niveau utilisateur ; **Google Chrome** ajoute au manifeste winget (prerequis ; Edge ne convient pas).
 - Telemetrie d'usage et envoi d'URLs a CrUX desactives. Profil Chrome dedie, distinct du profil personnel.
 - Les serveurs MCP sont desormais declaratifs : `manifests/mcp-servers.json` + `scripts/claude-mcp.ps1`.
+
+## 2026-11-26 : CLAUDE.md global versionne
+- Les consignes globales de Claude Code (`~/.claude/CLAUDE.md` : honnetete et realisme, role d'orchestrateur, sous-agents) sont versionnees dans `config/claude/CLAUDE.md`.
+- La phase `claude` du bootstrap le copie s'il est absent ; un fichier existant n'est jamais ecrase. Pour resynchroniser apres modification, copier a la main dans un sens ou dans l'autre.

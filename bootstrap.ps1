@@ -91,7 +91,15 @@ if (Run 'claude') {
             Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
         }
     }
-    Write-Warn2 'Config perso (CLAUDE.md global, skills, plugins) : voir docs\manual-steps.md'
+    $claudeDst = Join-Path $HOME '.claude\CLAUDE.md'
+    if (Test-Path $claudeDst) { Write-Skip "CLAUDE.md global deja present (non ecrase) : $claudeDst" }
+    else {
+        Invoke-Step "CLAUDE.md global -> $claudeDst" {
+            New-Item -ItemType Directory -Force (Split-Path $claudeDst) | Out-Null
+            Copy-Item (Join-Path $root 'config\claude\CLAUDE.md') $claudeDst
+        }
+    }
+    Write-Warn2 'Config perso (settings, skills, plugins) : voir docs\manual-steps.md'
     & "$root\scripts\claude-mcp.ps1" -DryRun:$DryRun
 }
 
