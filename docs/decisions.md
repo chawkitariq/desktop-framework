@@ -23,3 +23,7 @@
 ## 2026-11-26 : CLAUDE.md global versionne
 - Les consignes globales de Claude Code (`~/.claude/CLAUDE.md` : honnetete et realisme, role d'orchestrateur, sous-agents) sont versionnees dans `config/claude/CLAUDE.md`.
 - La phase `claude` du bootstrap le copie s'il est absent ; un fichier existant n'est jamais ecrase. Pour resynchroniser apres modification, copier a la main dans un sens ou dans l'autre.
+
+## 2026-11-27 : CLI plutot que MCP
+- Regle generale : preferer le CLI officiel ou l'API d'un service a un serveur MCP ; a defaut, ecrire un petit CLI. Le MCP n'est qu'un dernier recours.
+- Le serveur MCP `chrome-devtools` est retire ; on utilise le CLI `chrome-devtools` du meme paquet Google (`chrome-devtools-mcp@1.14.0`, installe via `pnpm-global.txt`). `manifests/mcp-servers.json` est vide et le mecanisme est garde pour un eventuel dernier recours.

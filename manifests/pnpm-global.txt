@@ -1,2 +1,3 @@
 vercel
 cf
+chrome-devtools-mcp@1.14.0

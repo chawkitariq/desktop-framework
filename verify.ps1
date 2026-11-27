@@ -15,7 +15,7 @@ $tools = [ordered]@{
     'fnm' = '--version'; 'node' = '--version'; 'pnpm' = '--version'; 'uv' = '--version'
     'python' = '--version'; 'dotnet' = '--version'; 'rg' = '--version'; 'fd' = '--version'
     'jq' = '--version'; 'bat' = '--version'; 'fzf' = '--version'; 'claude' = '--version'
-    'vercel' = '--version'; 'cf' = '--version'; 'ovhcloud' = 'version'; 'wsl' = '--version'
+    'vercel' = '--version'; 'cf' = '--version'; 'chrome-devtools' = '--version'; 'ovhcloud' = 'version'; 'wsl' = '--version'
 }
 foreach ($t in $tools.Keys) {
     if (Test-Cmd $t) { $v = (Ver $t $tools[$t]) -replace "`0", ''; Check $t $true $v } else { Check $t $false }
@@ -29,8 +29,6 @@ foreach ($id in (Get-WingetIds)) { Check $id ($installed -match [regex]::Escape(
 Write-Step 'Windows Sandbox'
 Check 'Windows Sandbox' (Test-Path (Join-Path $env:windir 'System32\WindowsSandbox.exe')) '(activer : bootstrap.ps1 -Phase sandbox, admin + reboot)'
 
-Write-Step 'MCP Claude Code'
-if (Test-Cmd 'claude') { Check 'MCP chrome-devtools' ((claude mcp list 2>$null | Out-String) -match 'chrome-devtools') }
 
 Write-Step 'Extensions VS Code'
 if (Test-Cmd 'code') {

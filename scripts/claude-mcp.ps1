@@ -1,4 +1,5 @@
 # Declare les serveurs MCP de manifests\mcp-servers.json dans Claude Code. Idempotent.
+# Dernier recours : preferer le CLI ou l'API du service (voir CLAUDE.md). Liste vide par defaut.
 param([switch]$DryRun)
 . "$PSScriptRoot\lib.ps1"
 $global:DfDryRun = [bool]$DryRun
