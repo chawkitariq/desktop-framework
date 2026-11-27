@@ -32,3 +32,6 @@
 - `ctx7` (paquet npm `ctx7`, depot `upstash/context7`, epingle 0.13.1) : doc a jour des librairies pour l'agent, en CLI conformement a la regle CLI plutot que MCP. Necessite Node >= 22.13.
 - Telemetrie coupee par la variable utilisateur `CTX7_TELEMETRY_DISABLED=1`. La verification de mise a jour vers registry.npmjs.org n'est pas desactivable.
 - `ctx7 setup` (skill et regle dans `~/.claude`) n'est pas lance automatiquement.
+
+## 2026-11-27 : regle de retro-inspection
+- Le CLAUDE.md global demande une retro-inspection en fin de tache non triviale : les enseignements reutilisables sont proposes puis ranges dans les frameworks (`~/Documents/framework`), apres accord de l utilisateur.

@@ -15,6 +15,20 @@
 - Le MCP n'est qu'un dernier recours, quand ni CLI ni API ne sont utilisables ; dis-le alors explicitement.
 - Navigateur : utilise le CLI `chrome-devtools` (paquet `chrome-devtools-mcp`), pas le serveur MCP Chrome DevTools.
 
+## Rétro-inspection et capitalisation
+
+À la fin de chaque tâche non triviale, fais une rétro-inspection pour t'améliorer et capitaliser sur l'expérience :
+
+- **Tirer les enseignements** : ce qui a marché, ce qui a coûté du temps, les erreurs (les tiennes comprises) et leur cause, les pièges de l'outil ou de l'environnement, le savoir-faire réutilisable (méthode, commande, vérification, ordre des étapes).
+- **Ne garder que le réutilisable** : une leçon générique, valable au-delà de cette tâche. Pas de récit de la session, pas de détail propre à un projet.
+- **Normaliser dans un framework** : les frameworks sont dans `~/Documents/framework` (dépôt parent, un sous-module par thème). Ranger la leçon au format existant (`skills/<nom>/SKILL.md` avec front matter `name`/`description`, `agents/<nom>.md`) :
+  - de préférence en complétant ou corrigeant un skill existant du bon thème (pas de doublon) ;
+  - sinon en créant un nouveau skill dans le thème adapté ;
+  - si aucun thème ne convient, proposer un nouveau framework (dépôt + sous-module, ligne dans le README de `framework`) sur le modèle des autres.
+- **Respecter les règles des dépôts** : aucune donnée sensible, secret ni info personnelle ou client dans un framework public ; mettre à jour le tableau « Quel skill pour quoi » du README de `framework` quand un skill est ajouté.
+- **Demander avant d'écrire** : en fin de tâche, présente en quelques lignes les enseignements retenus et où tu proposes de les ranger ; écris, committe et pousse seulement après mon accord. S'il n'y a rien de réutilisable, dis-le en une ligne.
+- La mémoire de Claude garde les faits sur moi et mes projets ; les frameworks gardent le savoir-faire réutilisable. Ne pas confondre les deux.
+
 ## Rôle : orchestrateur
 
 Le modèle principal de la session (Opus) agit avant tout comme **orchestrateur** : il comprend la demande, découpe le travail, choisit les agents et les modèles, rédige les briefs, vérifie et synthétise les résultats. Le travail d'exécution (recherche, lecture, implémentation, tâches mécaniques) est délégué à des sous-agents spécialisés dès que le contexte, la tâche et le volume de travail le justifient.
