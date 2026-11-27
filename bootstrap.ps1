@@ -56,6 +56,12 @@ if (Run 'node') {
                 foreach ($pkg in (Read-List (Join-Path $root 'manifests\pnpm-global.txt'))) {
                     Invoke-Step "pnpm add -g $pkg" { pnpm add -g $pkg }
                 }
+                if ([Environment]::GetEnvironmentVariable('CTX7_TELEMETRY_DISABLED','User') -ne '1') {
+                    Invoke-Step 'CTX7_TELEMETRY_DISABLED=1 (telemetrie Context7 coupee)' {
+                        [Environment]::SetEnvironmentVariable('CTX7_TELEMETRY_DISABLED','1','User')
+                        $env:CTX7_TELEMETRY_DISABLED = '1'
+                    }
+                } else { Write-Skip 'telemetrie Context7 deja coupee' }
             }
         }
     }

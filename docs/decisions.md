@@ -27,3 +27,8 @@
 ## 2026-11-27 : CLI plutot que MCP
 - Regle generale : preferer le CLI officiel ou l'API d'un service a un serveur MCP ; a defaut, ecrire un petit CLI. Le MCP n'est qu'un dernier recours.
 - Le serveur MCP `chrome-devtools` est retire ; on utilise le CLI `chrome-devtools` du meme paquet Google (`chrome-devtools-mcp@1.14.0`, installe via `pnpm-global.txt`). `manifests/mcp-servers.json` est vide et le mecanisme est garde pour un eventuel dernier recours.
+
+## 2026-11-27 : CLI Context7
+- `ctx7` (paquet npm `ctx7`, depot `upstash/context7`, epingle 0.13.1) : doc a jour des librairies pour l'agent, en CLI conformement a la regle CLI plutot que MCP. Necessite Node >= 22.13.
+- Telemetrie coupee par la variable utilisateur `CTX7_TELEMETRY_DISABLED=1`. La verification de mise a jour vers registry.npmjs.org n'est pas desactivable.
+- `ctx7 setup` (skill et regle dans `~/.claude`) n'est pas lance automatiquement.
