@@ -2,3 +2,4 @@ vercel
 cf
 chrome-devtools-mcp@1.14.0
 ctx7@0.13.1
+@getbrevo/cli@2.6.1
