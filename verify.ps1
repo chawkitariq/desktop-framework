@@ -15,7 +15,7 @@ $tools = [ordered]@{
     'fnm' = '--version'; 'node' = '--version'; 'pnpm' = '--version'; 'uv' = '--version'
     'python' = '--version'; 'dotnet' = '--version'; 'rg' = '--version'; 'fd' = '--version'
     'jq' = '--version'; 'bat' = '--version'; 'fzf' = '--version'; 'claude' = '--version'
-    'vercel' = '--version'; 'cf' = '--version'; 'chrome-devtools' = '--version'; 'ctx7' = '--version'; 'ovhcloud' = 'version'; 'wsl' = '--version'
+    'vercel' = '--version'; 'cf' = '--version'; 'chrome-devtools' = '--version'; 'ctx7' = '--version'; 'ovhcloud' = 'version'; 'oci' = '--version'; 'wsl' = '--version'
 }
 foreach ($t in $tools.Keys) {
     if (Test-Cmd $t) { $v = (Ver $t $tools[$t]) -replace "`0", ''; Check $t $true $v } else { Check $t $false }

@@ -19,7 +19,8 @@
         { "PackageIdentifier": "sharkdp.fd" },
         { "PackageIdentifier": "jqlang.jq" },
         { "PackageIdentifier": "sharkdp.bat" },
-        { "PackageIdentifier": "junegunn.fzf" }
+        { "PackageIdentifier": "junegunn.fzf" },
+        { "PackageIdentifier": "Oracle.OCI-CLI" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",
